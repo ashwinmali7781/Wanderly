@@ -1,0 +1,70 @@
+<% layout("layouts/boilerplate") %>
+
+<div class="auth-container">
+  <div class="auth-card register-card">
+
+    <h2 class="auth-title">Create an account</h2>
+    <p class="auth-subtitle">Join Wanderly</p>
+
+    <!-- REGISTER FORM -->
+    <form method="POST" action="/register">
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input
+          type="text"
+          name="username"
+          class="form-control"
+          placeholder="Choose a username"
+          required
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input
+          type="email"
+          name="email"
+          class="form-control"
+          placeholder="Enter your email"
+          required
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input
+          type="password"
+          name="password"
+          class="form-control"
+          placeholder="Create a strong password"
+          required
+        />
+      </div>
+
+      <button class="btn btn-dark w-100 mt-2">
+        Create Account
+      </button>
+    </form>
+
+    <!-- DIVIDER -->
+    <div class="auth-divider">
+      <span>OR</span>
+    </div>
+
+    <!-- GOOGLE SIGN UP -->
+    <a href="/auth/google" class="google-btn">
+      <img
+        src="https://developers.google.com/identity/images/g-logo.png"
+        alt="Google logo"
+      />
+      <span>Sign up with Google</span>
+    </a>
+
+    <!-- LOGIN LINK -->
+    <p class="auth-footer">
+      Already have an account?
+      <a href="/login">Login</a>
+    </p>
+
+  </div>
+</div>

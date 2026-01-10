@@ -1,0 +1,42 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container mt-4">
+  <h2 class="mb-4 text-center">📊 Admin Analytics Dashboard</h2>
+
+  <!-- SUMMARY CARDS -->
+  <div class="row mb-5">
+    <div class="col-md-6">
+      <div class="card shadow-sm p-4 text-center">
+        <h5>Total Users</h5>
+        <h2 class="fw-bold"><%= totalUsers %></h2>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card shadow-sm p-4 text-center">
+        <h5>Total Listings</h5>
+        <h2 class="fw-bold"><%= totalListings %></h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHART -->
+  <div class="card shadow-sm p-4">
+    <h5 class="mb-3">Listings Created Per Day</h5>
+
+    <!-- 🔑 DATA PASSED SAFELY -->
+    <div
+      id="chart-data"
+      data-labels='<%- JSON.stringify(listingsPerDay.map(d => d._id)) %>'
+      data-values='<%- JSON.stringify(listingsPerDay.map(d => d.count)) %>'
+    ></div>
+
+    <canvas id="listingChart" height="100"></canvas>
+  </div>
+</div>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Admin Chart Script -->
+<script src="/js/adminChart.js"></script>

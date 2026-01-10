@@ -1,0 +1,109 @@
+<% layout("layouts/boilerplate") %>
+
+<div class="container mt-4">
+  <h3 class="mb-4">Edit Your Listing</h3>
+
+  <form
+    method="POST"
+    action="/listings/<%= listing._id %>?_method=PUT"
+    enctype="multipart/form-data"
+    novalidate
+    class="needs-validation"
+  >
+
+    <!-- TITLE -->
+    <div class="mb-3">
+      <label class="form-label">Title</label>
+      <input
+        name="listing[title]"
+        value="<%= listing.title %>"
+        type="text"
+        class="form-control"
+        required
+      />
+    </div>
+
+    <!-- DESCRIPTION -->
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea
+        name="listing[description]"
+        class="form-control"
+        rows="3"
+        required
+      ><%= listing.description %></textarea>
+    </div>
+
+    <!-- PRICE + COUNTRY -->
+    <div class="row">
+      <div class="mb-3 col-md-4">
+        <label class="form-label">Price</label>
+        <input
+          name="listing[price]"
+          value="<%= listing.price %>"
+          type="number"
+          class="form-control"
+          required
+        />
+      </div>
+
+      <div class="mb-3 col-md-8">
+        <label class="form-label">Country</label>
+        <input
+          name="listing[country]"
+          value="<%= listing.country %>"
+          type="text"
+          class="form-control"
+        />
+      </div>
+    </div>
+
+    <!-- LOCATION -->
+    <div class="mb-3">
+      <label class="form-label">Location</label>
+      <input
+        name="listing[location]"
+        value="<%= listing.location %>"
+        type="text"
+        class="form-control"
+        required
+      />
+    </div>
+
+    <!-- CURRENT IMAGE -->
+    <div class="mb-3">
+      <label class="form-label">Current Image</label><br>
+      <img
+        src="<%= listing.image.url %>"
+        alt="listing image"
+        class="img-fluid rounded mb-2"
+        style="max-height: 200px;"
+      />
+    </div>
+
+    <!-- UPDATE IMAGE (OPTIONAL) -->
+    <div class="mb-3">
+      <label class="form-label">Update Image (optional)</label>
+      <input
+        type="file"
+        name="listing[image]"
+        class="form-control"
+      />
+      <small class="text-muted">
+        Leave empty to keep the current image
+      </small>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="d-flex gap-2">
+      <button class="btn btn-dark">Update Listing</button>
+      <a
+        href="/listings/<%= listing._id %>"
+        class="btn btn-outline-secondary"
+      >
+        Cancel
+      </a>
+    </div>
+
+  </form>
+</div>

@@ -1,0 +1,135 @@
+<!-- <nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/"><i class="fa-solid fa-compass"></i></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/listings/">All Listings</a>
+        <a class="nav-link" href="/listings/new">Add New Listings</a>
+        
+      </div>
+    </div>
+  </div>
+</nav> -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3">
+  <a class="navbar-brand fw-bold" href="/listings">Wanderly</a>
+
+  <button
+    class="navbar-toggler"
+    type="button"
+    data-bs-toggle="collapse"
+    data-bs-target="#navbarNav"
+  >
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarNav">
+
+    <!-- LEFT LINKS -->
+    <ul class="navbar-nav me-auto">
+      <li class="nav-item">
+        <a class="nav-link" href="/listings">All Listings</a>
+      </li>
+
+      <% if (currentUser) { %>
+        <li class="nav-item">
+          <a class="nav-link" href="/listings/new">Add Listing</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/my-listings">My Listings</a>
+        </li>
+        <% if (currentUser) { %>
+  <li class="nav-item">
+    <a class="nav-link" href="/admin/dashboard">
+      📊 Dashboard
+    </a>
+  </li>
+<% } %>
+
+
+        <!-- ❤️ WISHLIST LINK -->
+        <li class="nav-item">
+          <a class="nav-link" href="/wishlist">
+            ❤️ Wishlist
+          </a>
+        </li>
+      <% } %>
+    </ul>
+
+    <!-- RIGHT SIDE -->
+    <div class="d-flex align-items-center gap-3">
+
+      <!-- 🔍 SEARCH + PRICE FILTER -->
+      <form
+        method="GET"
+        action="/listings"
+        class="d-flex align-items-center gap-2"
+      >
+        <input
+          class="form-control form-control-sm"
+          type="search"
+          name="search"
+          placeholder="Search listings"
+          value="<%= typeof search !== 'undefined' ? search : '' %>"
+        />
+
+        <select name="price" class="form-select form-select-sm">
+          <option value="">Any price</option>
+          <option value="0-1000">₹0 - ₹1,000</option>
+          <option value="1000-3000">₹1,000 - ₹3,000</option>
+          <option value="3000-5000">₹3,000 - ₹5,000</option>
+          <option value="5000-10000">₹5,000+</option>
+        </select>
+
+        <button class="btn btn-outline-light btn-sm">
+          Filter
+        </button>
+      </form>
+
+      <!-- AUTH / USER -->
+      <ul class="navbar-nav">
+        <% if (!currentUser) { %>
+          <li class="nav-item">
+            <a class="nav-link" href="/login">Login</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/register">Register</a>
+          </li>
+        <% } else { %>
+
+          <!-- 👤 USER AVATAR + NAME -->
+          <li class="nav-item d-flex align-items-center gap-2">
+
+            <% if (currentUser.avatar) { %>
+              <img
+                src="<%= currentUser.avatar %>"
+                alt="profile"
+                class="navbar-avatar"
+              />
+            <% } else { %>
+              <i class="fa-solid fa-user-circle text-light fs-4"></i>
+            <% } %>
+
+            <span class="nav-link text-light p-0">
+              <%= currentUser.username %>
+            </span>
+          </li>
+
+          <li class="nav-item">
+            <form action="/logout" method="POST">
+              <button class="btn btn-link nav-link">Logout</button>
+            </form>
+          </li>
+
+        <% } %>
+      </ul>
+
+    </div>
+
+  </div>
+</nav>

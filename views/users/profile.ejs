@@ -1,0 +1,49 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container mt-5">
+
+  <!-- USER HEADER -->
+  <div class="text-center mb-4">
+    <img
+      src="<%= profileUser.avatar %>"
+      class="rounded-circle mb-2"
+      width="90"  
+      height="90"
+    />
+    <h3 class="fw-bold">@<%= profileUser.username %></h3>
+    <p class="text-muted"><%= profileUser.email %></p>
+  </div>
+
+  <hr />
+
+  <!-- USER LISTINGS -->
+  <h4 class="mb-3">🏠 Listings by <%= profileUser.username %></h4>
+
+  <% if (listings.length === 0) { %>
+    <p class="text-muted">No listings yet.</p>
+  <% } %>
+
+  <div class="row">
+    <% listings.forEach(listing => { %>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          <a href="/listings/<%= listing._id %>">
+            <img
+              src="<%= listing.image?.url %>"
+              class="card-img-top"
+              style="height:200px; object-fit:cover"
+            />
+          </a>
+          <div class="card-body">
+            <h6 class="fw-bold"><%= listing.title %></h6>
+            <small class="text-muted">
+              ₹ <%= listing.price.toLocaleString("en-IN") %> / night
+            </small>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+
+</div>
+

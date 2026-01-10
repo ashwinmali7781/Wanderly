@@ -1,0 +1,95 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container mt-5" style="max-width: 800px;">
+  <div class="card shadow-sm p-4">
+    <h2 class="mb-4 text-center">Create a New Listing</h2>
+    
+    <!-- ✅ IMPORTANT: enctype added -->
+    <form
+      action="/listings"
+      method="POST"
+      enctype="multipart/form-data"
+    >
+
+      <!-- TITLE -->
+      <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input
+          type="text"
+          name="listing[title]"
+          class="form-control"
+          placeholder="Add title"
+          required
+        />
+      </div>
+
+      <!-- DESCRIPTION -->
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea
+          name="listing[description]"
+          class="form-control"
+          rows="4"
+          placeholder="Describe your place"
+          required
+        ></textarea>
+      </div>
+
+      <!-- IMAGE -->
+      <div class="mb-3">
+        <label class="form-label">Upload Image</label>
+        <input
+          type="file"
+          name="listing[image]"
+          class="form-control"
+          required
+        />
+      </div>
+
+      <!-- PRICE + COUNTRY -->
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Price (₹ / night)</label>
+          <input
+            type="number"
+            name="listing[price]"
+            class="form-control"
+            placeholder="Enter price"
+            required
+          />
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Country</label>
+          <input
+            type="text"
+            name="listing[country]"
+            class="form-control"
+            placeholder="Enter country"
+            required
+          />
+        </div>
+      </div>
+
+      <!-- LOCATION -->
+      <div class="mb-4">
+        <label class="form-label">Location</label>
+        <input
+          type="text"
+          name="listing[location]"
+          class="form-control"
+          placeholder="Enter location"
+          required
+        />
+      </div>
+
+      <!-- ✅ SUBMIT BUTTON INSIDE FORM -->
+      <div class="d-grid">
+        <button type="submit" class="btn btn-dark btn-lg">
+          Add Listing
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

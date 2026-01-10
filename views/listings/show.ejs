@@ -1,0 +1,180 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-9">
+
+      <!-- HEADER -->
+      <h2 class="fw-bold mb-4 text-center">
+        <%= listing.title %>
+      </h2>
+
+      <!-- MAIN CARD -->
+      <div class="card shadow-sm mb-4">
+        <img
+          src="<%= listing.image?.url || 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800' %>"
+          class="card-img-top"
+          style="height:420px; object-fit:cover;"
+          alt="listing image"
+        />
+
+        <div class="card-body">
+
+          <!-- PRICE -->
+          <h4 class="fw-semibold text-success mb-2">
+            ₹ <%= listing.price.toLocaleString("en-IN") %>
+            <span class="text-muted fs-6">/ night</span>
+          </h4>
+
+          <!-- DESCRIPTION -->
+          <p class="text-muted">
+            <%= listing.description || "Beautiful place to stay" %>
+          </p>
+
+          <!-- LOCATION -->
+          <p>
+            <strong>📍 Location:</strong>
+            <%= listing.location %>, <%= listing.country %>
+          </p>
+
+          <!-- HOST -->
+          <% if (listing.owner) { %>
+            <p>
+              Hosted by
+              <a href="/users/<%= listing.owner.username %>" class="fw-semibold text-decoration-none">
+                @<%= listing.owner.username %>
+              </a>
+            </p>
+          <% } %>
+
+          <!-- MAP -->
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=<%= encodeURIComponent(listing.location + ',' + listing.country) %>"
+            target="_blank"
+            class="btn btn-outline-dark btn-sm mb-3"
+          >
+            Open in Google Maps
+          </a>
+
+          <!-- ACTION BUTTONS -->
+<div class="action-buttons mt-3">
+
+  <% if (currentUser) { %>
+    <form action="/wishlist/<%= listing._id %>" method="POST" class="m-0">
+      <button type="submit" class="btn btn-outline-danger">
+        ❤️ <span>Wishlist</span>
+      </button>
+    </form>
+  <% } %>
+
+  <% if (
+    currentUser &&
+    listing.owner &&
+    listing.owner._id.toString() === currentUser._id.toString()
+  ) { %>
+
+    <a
+      href="/listings/<%= listing._id %>/edit"
+      class="btn btn-dark"
+    >
+      ✏️ <span>Edit</span>
+    </a>
+
+    <form
+      method="POST"
+      action="/listings/<%= listing._id %>?_method=DELETE"
+      class="m-0"
+    >
+      <button type="submit" class="btn btn-outline-dark">
+        <i class="fa-solid fa-trash"></i>
+        <span>Delete</span>
+      </button>
+    </form>
+
+  <% } %>
+
+</div>
+
+
+        </div>
+      </div>
+
+      <!-- REVIEWS -->
+      <div class="card shadow-sm mb-5">
+        <div class="card-body">
+
+          <h4 class="fw-bold mb-3">⭐ Reviews & Ratings</h4>
+
+          <!-- ADD REVIEW -->
+          <% if (currentUser) { %>
+            <form action="/listings/<%= listing._id %>/reviews" method="POST" class="mb-4">
+
+              <div class="mb-2">
+                <label class="form-label fw-semibold">Rating</label>
+                <select name="review[rating]" class="form-select" required>
+                  <option value="">Select rating</option>
+                  <option value="5">⭐⭐⭐⭐⭐</option>
+                  <option value="4">⭐⭐⭐⭐</option>
+                  <option value="3">⭐⭐⭐</option>
+                  <option value="2">⭐⭐</option>
+                  <option value="1">⭐</option>
+                </select>
+              </div>
+
+              <div class="mb-2">
+                <label class="form-label fw-semibold">Comment</label>
+                <textarea name="review[comment]" class="form-control" rows="3" required></textarea>
+              </div>
+
+              <button class="btn btn-primary btn-sm">Submit Review</button>
+            </form>
+          <% } else { %>
+            <p>Please <a href="/login">login</a> to add a review.</p>
+          <% } %>
+
+          <hr />
+
+          <% if (!listing.reviews || listing.reviews.length === 0) { %>
+            <p class="text-muted">No reviews yet.</p>
+          <% } %>
+
+          <% listing.reviews.forEach(review => { %>
+            <div class="border rounded p-3 mb-3">
+
+              <div class="text-warning mb-1">
+                <% for (let i = 0; i < review.rating; i++) { %>
+                  <i class="fa-solid fa-star"></i>
+                <% } %>
+              </div>
+
+              <p><%= review.comment %></p>
+
+              <small class="text-muted">
+                —
+                <a href="/users/<%= review.author.username %>" class="fw-semibold text-decoration-none">
+                  @<%= review.author.username %>
+                </a>
+              </small>
+
+              <% if (currentUser && review.author._id.toString() === currentUser._id.toString()) { %>
+                <form
+                  method="POST"
+                  action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
+                  class="mt-2"
+                >
+                  <button class="btn btn-sm btn-outline-danger">
+                    Delete Review
+                  </button>
+                </form>
+              <% } %>
+
+            </div>
+          <% }) %>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
