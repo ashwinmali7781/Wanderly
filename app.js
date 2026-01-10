@@ -28,7 +28,7 @@ const ExpressError = require("./utils/ExpressError");
 mongoose
   .connect(process.env.MONGO_URL)
   .then(() => console.log("✅ Connected to DB"))
-  .catch(console.log);
+  .catch(err => console.error(err));
 
 /* ================= APP CONFIG ================= */
 app.engine("ejs", ejsMate);
@@ -44,7 +44,7 @@ app.set("trust proxy", 1); // REQUIRED for Render
 
 app.use(
   session({
-    secret: process.env.SESSION_SECRET,
+    secret: process.env.SESSION_SECRET || "fallbacksecret",
     resave: false,
     saveUninitialized: false,
     cookie: {
@@ -94,17 +94,17 @@ app.get("/", (req, res) => {
   res.redirect("/listings");
 });
 
-/* ================= LISTINGS ================= */
-
-/* ALL LISTINGS (SAFE RENDER) */
+/* ================= LISTINGS (FIXED) ================= */
 app.get("/listings", async (req, res) => {
   const allListings = await Listing.find({});
+
   res.render("listings/index", {
     allListings,
-    search: "",
-    price: "",
+    recommendations: [],
     currentPage: 1,
     totalPages: 1,
+    search: "",
+    price: ""
   });
 });
 
@@ -131,9 +131,7 @@ app.post(
 
     await listing.save();
     req.flash("success", "Listing created!");
-
-    // ✅ IMPORTANT FIX
-    res.redirect(`/listings/${listing._id}`);
+    res.redirect("/listings");
   }
 );
 
@@ -141,19 +139,22 @@ app.post(
 app.get("/listings/:id", async (req, res) => {
   const listing = await Listing.findById(req.params.id)
     .populate("owner")
-    .populate("reviews");
+    .populate({
+      path: "reviews",
+      populate: { path: "author" },
+    });
 
   if (!listing) throw new ExpressError(404, "Listing not found");
   res.render("listings/show", { listing });
 });
 
-/* EDIT LISTING */
+/* EDIT */
 app.get("/listings/:id/edit", isLoggedIn, isOwner, async (req, res) => {
   const listing = await Listing.findById(req.params.id);
   res.render("listings/edit", { listing });
 });
 
-/* UPDATE LISTING */
+/* UPDATE */
 app.put(
   "/listings/:id",
   isLoggedIn,
@@ -179,7 +180,7 @@ app.put(
   }
 );
 
-/* DELETE LISTING */
+/* DELETE */
 app.delete("/listings/:id", isLoggedIn, isOwner, async (req, res) => {
   await Listing.findByIdAndDelete(req.params.id);
   req.flash("success", "Listing deleted!");
@@ -209,7 +210,7 @@ app.post("/login", async (req, res, next) => {
   });
 });
 
-/* GOOGLE AUTH */
+/* ================= GOOGLE AUTH ================= */
 app.get(
   "/auth/google",
   passport.authenticate("google", { scope: ["profile", "email"] })
@@ -227,8 +228,10 @@ app.post("/logout", (req, res) => {
 });
 
 /* ================= ERROR ================= */
-app.all("*", (req, res) => {
-  res.status(404).render("error", { message: "Page not found" });
+app.use((err, req, res, next) => {
+  res.status(err.statusCode || 500).render("error", {
+    message: err.message || "Something went wrong",
+  });
 });
 
 /* ================= SERVER ================= */
