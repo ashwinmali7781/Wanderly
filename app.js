@@ -69,6 +69,15 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use((req, res, next) => {
+  res.locals.recommendations = [];
+  res.locals.currentPage = 1;
+  res.locals.totalPages = 1;
+  res.locals.search = "";
+  res.locals.price = "";
+  next();
+});
+
 /* ================= MIDDLEWARE ================= */
 const isLoggedIn = (req, res, next) => {
   if (!req.isAuthenticated()) {
@@ -239,3 +248,4 @@ const PORT = process.env.PORT || 8080;
 app.listen(PORT, () => {
   console.log(`🚀 Server running on port ${PORT}`);
 });
+
