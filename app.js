@@ -40,7 +40,7 @@ app.use(methodOverride("_method"));
 app.use(express.static(path.join(__dirname, "public")));
 
 /* ================= SESSION ================= */
-app.set("trust proxy", 1); // IMPORTANT for Render
+app.set("trust proxy", 1); // REQUIRED for Render
 
 app.use(
   session({
@@ -95,15 +95,25 @@ app.get("/", (req, res) => {
 });
 
 /* ================= LISTINGS ================= */
+
+/* ALL LISTINGS (SAFE RENDER) */
 app.get("/listings", async (req, res) => {
   const allListings = await Listing.find({});
-  res.render("listings/index", { allListings });
+  res.render("listings/index", {
+    allListings,
+    search: "",
+    price: "",
+    currentPage: 1,
+    totalPages: 1,
+  });
 });
 
+/* NEW LISTING */
 app.get("/listings/new", isLoggedIn, (req, res) => {
   res.render("listings/new");
 });
 
+/* CREATE LISTING */
 app.post(
   "/listings",
   isLoggedIn,
@@ -121,10 +131,13 @@ app.post(
 
     await listing.save();
     req.flash("success", "Listing created!");
-    res.redirect("/listings");
+
+    // ✅ IMPORTANT FIX
+    res.redirect(`/listings/${listing._id}`);
   }
 );
 
+/* SHOW LISTING */
 app.get("/listings/:id", async (req, res) => {
   const listing = await Listing.findById(req.params.id)
     .populate("owner")
@@ -134,11 +147,13 @@ app.get("/listings/:id", async (req, res) => {
   res.render("listings/show", { listing });
 });
 
+/* EDIT LISTING */
 app.get("/listings/:id/edit", isLoggedIn, isOwner, async (req, res) => {
   const listing = await Listing.findById(req.params.id);
   res.render("listings/edit", { listing });
 });
 
+/* UPDATE LISTING */
 app.put(
   "/listings/:id",
   isLoggedIn,
@@ -164,6 +179,7 @@ app.put(
   }
 );
 
+/* DELETE LISTING */
 app.delete("/listings/:id", isLoggedIn, isOwner, async (req, res) => {
   await Listing.findByIdAndDelete(req.params.id);
   req.flash("success", "Listing deleted!");
@@ -193,14 +209,19 @@ app.post("/login", async (req, res, next) => {
   });
 });
 
-app.get("/auth/google",
+/* GOOGLE AUTH */
+app.get(
+  "/auth/google",
   passport.authenticate("google", { scope: ["profile", "email"] })
 );
 
-app.get("/auth/google/callback",
+app.get(
+  "/auth/google/callback",
   passport.authenticate("google", { failureRedirect: "/login" }),
   (req, res) => res.redirect("/listings")
 );
+
+/* LOGOUT */
 app.post("/logout", (req, res) => {
   req.logout(() => res.redirect("/login"));
 });
