@@ -39,6 +39,31 @@
   <!-- 🔽 ALL LISTINGS -->
   <h3 class="mb-4 text-center fw-bold">All Listings</h3>
 
+  <form id="listing-filter-form" class="row g-2 mb-4" method="GET" action="/listings">
+    <div class="col-md-6">
+      <input
+        type="text"
+        name="search"
+        value="<%= search || '' %>"
+        class="form-control"
+        placeholder="Search by title, location, country..."
+      />
+    </div>
+    <div class="col-md-4">
+      <input
+        type="number"
+        min="0"
+        name="maxPrice"
+        value="<%= price || '' %>"
+        class="form-control"
+        placeholder="Max price"
+      />
+    </div>
+    <div class="col-md-2 d-grid">
+      <button class="btn btn-dark" type="submit">Filter</button>
+    </div>
+  </form>
+
   <!-- 🧱 SKELETON LOADER -->
   <div id="skeleton-wrapper" class="row">
     <% for (let i = 0; i < 6; i++) { %>
@@ -123,7 +148,7 @@
           <li class="page-item <%= currentPage === 1 ? 'disabled' : '' %>">
             <a
               class="page-link"
-              href="/listings?page=<%= currentPage - 1 %>&search=<%= search || '' %>&price=<%= price || '' %>"
+              href="/listings?page=<%= currentPage - 1 %>&search=<%= search || '' %>&maxPrice=<%= price || '' %>"
             >
               Previous
             </a>
@@ -133,7 +158,7 @@
             <li class="page-item <%= i === currentPage ? 'active' : '' %>">
               <a
                 class="page-link"
-                href="/listings?page=<%= i %>&search=<%= search || '' %>&price=<%= price || '' %>"
+                href="/listings?page=<%= i %>&search=<%= search || '' %>&maxPrice=<%= price || '' %>"
               >
                 <%= i %>
               </a>
@@ -143,7 +168,7 @@
           <li class="page-item <%= currentPage === totalPages ? 'disabled' : '' %>">
             <a
               class="page-link"
-              href="/listings?page=<%= currentPage + 1 %>&search=<%= search || '' %>&price=<%= price || '' %>"
+              href="/listings?page=<%= currentPage + 1 %>&search=<%= search || '' %>&maxPrice=<%= price || '' %>"
             >
               Next
             </a>

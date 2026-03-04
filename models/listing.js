@@ -37,7 +37,9 @@ const listingSchema = new Schema({
       ref: "Review",
     },
   ],
-});
+}, { timestamps: true });
+
+listingSchema.index({ title: "text", description: "text", location: "text", country: "text" });
 
 module.exports = mongoose.model("Listing", listingSchema);
 
